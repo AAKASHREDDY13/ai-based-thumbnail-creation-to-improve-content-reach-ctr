@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Thumbnail Creator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="app-header">
+        <h1>✨ AI Thumbnail Creator</h1>
+        <p>Generate high-CTR thumbnails for your videos.</p>
+    </header>
+
+    <main class="app-main">
+        <aside class="sidebar slide-in-left">
+            <div class="control-group">
+                <h3>1. AI Generation</h3>
+                <label for="prompt">Topic / Prompt</label>
+                <textarea id="prompt" rows="3"
+                    placeholder="e.g. A shocked programmer looking at a glowing laptop screen with matrix code..."></textarea>
+                <button id="generateBtn" class="primary-btn">Generate Background</button>
+            </div>
+
+            <div class="control-group">
+                <h3>2. Text Overlay</h3>
+                <label for="overlayText">Text content</label>
+                <input type="text" id="overlayText" placeholder="e.g. AI TAKES OVER!">
+
+                <div class="settings-row">
+                    <div>
+                        <label for="textColor">Color</label>
+                        <input type="color" id="textColor" value="#ffffff">
+                    </div>
+                    <div>
+                        <label for="textSize">Size</label>
+                        <input type="range" id="textSize" min="20" max="200" value="80">
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>3. Export</h3>
+                <button id="downloadBtn" class="secondary-btn">Download Thumbnail</button>
+            </div>
+        </aside>
+
+        <section class="preview-area fade-in">
+            <div class="canvas-container">
+                <canvas id="thumbnailCanvas" width="1280" height="720"></canvas>
+            </div>
+            <p class="helper-text">Drag text to move it around the canvas.</p>
+        </section>
+    </main>
+
+    <script src="app.js" type="module"></script>
+</body>
+
+</html>
